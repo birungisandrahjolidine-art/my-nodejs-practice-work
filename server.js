@@ -1,0 +1,60 @@
+
+// Dependencies
+const express = require("express");
+const expressSession = require("express-session");
+const path = require('path')
+const mongoose = require('mongoose');
+
+require('dotenv').config();
+const connectDB = require('./config/db')
+// 2.Instantiations
+const app = express();
+const port = 3000;
+
+// 3.Configurations
+connectDB();
+// set templating engine to pug
+
+app.set('view engine','pug');
+app.set('views', path.join(__dirname,'views'))
+
+// 4.Middleware
+
+app.use(express.static(path.join(__dirname,'public')));
+app.use(express.urlencoded({ extended: true })); //very important
+app.use(
+  expressSession({
+    secret: "My secret",
+    resave: false,
+    saveUninitialized: false,
+  }),
+);
+
+// This function call tells that more processing is
+// required for the current request and is in the next middleware
+//    function/route handler.
+//    next();
+// });
+//Simple request time logger for a specific route
+app.use("/home", (req, res, next) => {
+  console.log("A new request received at " + Date.now());
+  next();
+});
+
+// 5.Routes
+app.use('/',require('./routes/indexRoutes'))
+app.use('/',require('./routes/stockRoutes'))
+app.use('/',require('./routes/salesRoutes'))
+app.use('/',require('./routes/signupRoutes'))
+app.use('/',require('./routes/authRoutes'))
+
+// this is the second last chunk of code:
+app.use((req, res) => {
+  res.status(404).send("oops !Route not found.");
+});
+
+
+// 6.Bootstrapping Server
+
+// this is the last line of the code
+app.listen(port, () => console.log(`listerning on port ${port}`));
