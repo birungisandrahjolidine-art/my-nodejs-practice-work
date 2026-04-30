@@ -37,7 +37,11 @@ app.use("/home", (req, res, next) => {
   console.log("A new request received at " + Date.now());
   next();
 });
-
+// global variable to make the logged in user available to all pug templates
+app.use((req,res,next)=>{
+  res.locals.User = req.User || null
+  next();
+})
 // 5.Routes
 app.get('/sales',(req,res) =>{
   res.sendFile(__dirname + "/html/salesform.html")

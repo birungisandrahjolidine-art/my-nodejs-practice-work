@@ -2,15 +2,19 @@
 // Dependencies
 const express = require("express");
 const expressSession = require("express-session");
-const path = require('path')
+const path = require('path');
 const mongoose = require('mongoose');
+
 
 require('dotenv').config();
 const connectDB = require('./config/db')
+
+// import usermodel
+const Registration = require('./models/Registration')
 // 2.Instantiations
 const app = express();
 const port = 3000;
-
+const passport = require('passport');
 // 3.Configurations
 connectDB();
 // set templating engine to pug
@@ -40,13 +44,25 @@ app.use("/home", (req, res, next) => {
   console.log("A new request received at " + Date.now());
   next();
 });
+app.use(passport.initialize());
+app.use(passport.session());
+// passport Configurations
+passport.use(Registration.createStrategy());
 
+passport.serializeUser(Registration.serializeUser());
+passport.deserializeUser(Registration.deserializeUser());
+// global variables
+app.use((req,res,next)=>{
+  res.locals.user = req.user || null
+  next();
+})
 // 5.Routes
 app.use('/',require('./routes/indexRoutes'))
 app.use('/',require('./routes/stockRoutes'))
 app.use('/',require('./routes/salesRoutes'))
 app.use('/',require('./routes/signupRoutes'))
 app.use('/',require('./routes/authRoutes'))
+app.use('/',require('./routes/dashboardsRoutes'))
 
 // this is the second last chunk of code:
 app.use((req, res) => {

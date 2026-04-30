@@ -12,4 +12,5 @@ router.get('/regi',(req,res) =>{
 })
 
 
+
 module.exports = router;

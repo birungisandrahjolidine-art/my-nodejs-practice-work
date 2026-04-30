@@ -96,8 +96,8 @@ link(rel='stylesheet' href='css/signin.css')
   form.signup-form(action='/sign' method='post')
     h2 Create Account
     .input-group
-      label Full Name
-      input(type='text' placeholder='Enter your name' name='Full name')
+      label fullname
+      input(type='text' placeholder='Enter your name' name='fullname')
     .input-group
       label Email
       input(type='email' placeholder='Enter your email' name='email' required='')
@@ -105,8 +105,12 @@ link(rel='stylesheet' href='css/signin.css')
       label Password
       input(type='password' placeholder='Enter password' name='password' required='')
     .input-group
-      label nin
-      input(type='password' placeholder='Confirm password' name='nin')
+      label Role
+      select(name='role' id='')
+        option(value='admin') admin
+        option(value='salesattendant') salesattendant
+        option(value='stockmanager') stockmanager
+    
     button.signup-btn(type='submit') Sign Up
     p.login-link
       | Already have an account? 
