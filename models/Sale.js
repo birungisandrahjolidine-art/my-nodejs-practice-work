@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const SalesSchema = new mongoose.Schema({
+const SaleSchema = new mongoose.Schema({
   date: {
     type: Date,
     default: Date.now
@@ -37,4 +37,4 @@ const SalesSchema = new mongoose.Schema({
 },
 });
 
-module.exports = mongoose.model('Sales', SalesSchema);
+module.exports = mongoose.model('Sale', SaleSchema);

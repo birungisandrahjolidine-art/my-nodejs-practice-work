@@ -46,7 +46,7 @@ app.use("/home", (req, res, next) => {
 });
 app.use(passport.initialize());
 app.use(passport.session());
-// passport Configurations
+// passport Configurations for salt and harshing passwords
 passport.use(Registration.createStrategy());
 
 passport.serializeUser(Registration.serializeUser());

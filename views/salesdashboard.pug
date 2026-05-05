@@ -1,55 +1,70 @@
 doctype html
-head
-  meta(charset='UTF-8')
-  meta(name='viewport' content='width=device-width, initial-scale=1.0')
-  title Hardware Dashboard
-style.
-header.header
-  h1 WELCOME To SALES DASHBOARD SYSTEM
-  nav
-    a(href='#') Login
-    a(href='#') Signin
-    a(href='#') Sales
-    a(href='#') Stock
-    a(href='#') Credit
-    a(href='#') Transport Scheme
-section.cards-container
-  .card
-    h2 Today&apos;s Sales
-    p UGX 450,000
-  .card
-    h2 Weekly Sales
-    p UGX 45,000,000
-  .card
-    h2 Low Stock Items
-    p 8 Items
-  .card.alert
-    h2 Stock Alerts &#x1F6A8;
-    ul
-      li Cement - Only 5 bags left
-      li Iron Sheets - 12 remaining
-      li Nails (2 inch) - Out of stock
-      li Paint (White) - Low stock
-section.table-section
-  h2 Recent Sales
-  table
-    tr
-      th Item
-      th Quantity
-      th Price
-      th Date
-    tr
-      td Cement
-      td 10
-      td UGX 55,000
-      td Today
-    tr
-      td Iron Sheets
-      td 20
-      td UGX 300,000
-      td Today
-    tr
-      td Nails
-      td 5 boxes
-      td UGX 25,000
-      td Today
+html
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css")
+    link(rel="stylesheet", href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css")
+    title Hardware Dashboard
+    link(rel="stylesheet" href="/css/salesdashboard.css")
+  body
+    header.header
+      h1 WELCOME To SALES DASHBOARD SYSTEM
+      nav
+        a(href='#') Login
+        a(href='#') Signin
+        a(href='#') Sales
+        a(href='#') Stock
+        a(href='#') Credit
+        a(href='#') Transport Scheme
+
+    section.cards-container
+      .card
+        h2 Today's Sales
+        p UGX 450,000
+      .card
+        h2 Weekly Sales
+        p UGX 45,000,000
+      .card
+        h2 Low Stock Items
+        p 8 Items
+      .card.alert
+        h2 Stock Alerts 🚨
+        ul
+          li Cement - Only 5 bags left
+          li Iron Sheets - 12 remaining
+          li Nails (2 inch) - Out of stock
+          li Paint (White) - Low stock
+
+    section.table-section
+      h2 Recent Sales
+      table
+        thead
+          tr
+            th itemName
+            th CustomerName
+            th quantity
+            th PaymentMethod
+            th date
+            th PhoneNumber
+            th unit_price
+            th attendant
+            th update 
+        tbody
+          each sale in dbSales
+            tr
+              td #{sale.itemName.itemName ?sale.itemName.itemName: ''}
+              td #{sale.CustomerName}
+              td #{sale.quantity}
+              td #{sale.PaymentMethod}
+              td #{new Date(sale.date).toLocaleDateString()}
+              td #{sale.PhoneNumber}
+              td #{sale.unit_price}
+              td #{sale.attendant?sale.attendant.fullname: ''}
+              td 
+                a.btn.btn-sm.btn-outline-warning(href=`/sale/edit/${sale._id}`)
+                  i.fas.fa-edit
+              if dbSales.length === 0
+                tr  
+                  td text-center(colspan='8') No sales have been recorded yet
+    

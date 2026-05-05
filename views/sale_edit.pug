@@ -1,0 +1,79 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Sales Registration Form
+  style.
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 15px;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+      color: #333;
+    }
+    input,
+    select {
+      width: 100%;
+      padding: 9px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus,
+    select:focus {
+      border-color: #1e3a8a;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #1e3a8a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: orange;
+    }
+
+body
+  .container
+    h2 Register New Sales
+    form(action=`/sale/edit/${sale._id}` method='post')
+      label Customer Name
+      input(type='text' placeholder='Enter customer name' name='CustomerName' value=sale.CustomerName required="")
+
+      label Phone Number
+      input(type='text' placeholder='Enter phone number' name='PhoneNumber' value=sale.PhoneNumber required="")
+      label Quantity
+      input(type='number' name='quantity' value=sale.quantity required="")
+
+      label Unit Price
+      input(type='number' name='unit_price' value=sale.unit_price required="")
+
+      button(type='submit') Submit Sales
